@@ -16,9 +16,6 @@ function LoadingBtn({
   let labelText = children ? children : "Submit";
   return (
     <LoadingButtonStyle
-      sx={{
-        borderRadius: "50px",
-      }}
       className={className}
       id={id}
       onClick={onClick}
@@ -35,9 +32,6 @@ function LoadingBtn({
 
 export default LoadingBtn;
 const LoadingButtonStyle = styled(LoadingButton)`
-  transform: skew(-20deg);
-  margin-left: 10px;
-  margin-right: 10px;
   margin-top: 16px;
   position: relative;
   z-index: 2;
@@ -53,15 +47,12 @@ const LoadingButtonStyle = styled(LoadingButton)`
   font-weight: 600;
   line-height: 1;
   padding: 21px 31px;
-  border-radius: 0;
+  border-radius: var(--button-radius);
   border: none;
   transition: all ease 0.4s;
   cursor: pointer;
   span {
     display: inline-block;
-    -webkit-transform: skew(20deg);
-    -ms-transform: skew(20deg);
-    transform: skew(20deg);
     color: ${(props) =>
       props.color === "dark"
         ? "var(--dark-on-primary)"
@@ -73,9 +64,6 @@ const LoadingButtonStyle = styled(LoadingButton)`
         ? "var(--dark-on-primary)"
         : "var(--light-on-surface)"};
 
-    transform: skew(-20deg);
-    margin-left: 10px;
-    margin-right: 10px;
     span {
       color: ${(props) =>
         props.color === "dark"

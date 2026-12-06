@@ -12,7 +12,7 @@ function AnchorButton({ href, children }) {
 export default AnchorButton;
 const LinkStyle = styled(Link)`
   background: var(--dark-primary, #e7c446);
-  border-radius: 100px;
+  border-radius: var(--button-radius);
   padding: 10px 24px;
   color: var(--dark-on-primary, #3c2f00);
 

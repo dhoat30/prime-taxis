@@ -15,6 +15,7 @@ import PhoneCircleIcon from "../Icons/PhoneCircleIcon";
 import EmailCircleIcon from "../Icons/EmailCircleIcon";
 import InstagramIcon from "../Icons/InstagramIcon";
 import TouristIcon from "../Icons/TouristIcon";
+import WhatsAppLink from "../CTA/WhatsAppLink";
 
 import Fab from "@mui/material/Fab";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
@@ -40,7 +41,7 @@ export default function Footer() {
                   src="/logo.png"
                   width={48 * 2}
                   height={51 * 2}
-                  alt="Webduel Logo"
+                  alt="Prime Taxis Logo"
                 />
               </Link>
               <Typography
@@ -63,9 +64,14 @@ export default function Footer() {
               </Typography>
               <Box component="ul" sx={{ margin: 0, padding: 0 }}>
                 <li>
+                  <WhatsAppLink className="contact-link-wrapper whatsapp-link--footer">
+                    Message us on WhatsApp
+                  </WhatsAppLink>
+                </li>
+                <li>
                   <Link
                     className="contact-link-wrapper"
-                    href="tel: 0210 261 3991"
+                    href="tel:+642102613991"
                   >
                     <PhoneCircleIcon />
                     <Typography
@@ -207,4 +213,7 @@ const FabContainer = styled(Link)`
   z-index: 100;
   right: 16px;
   bottom: 16px;
+  @media (max-width: 1000px) {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
 `;

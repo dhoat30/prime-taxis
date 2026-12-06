@@ -80,7 +80,7 @@ export const theme = createTheme({
         MuiButton: {
             styleOverrides: {
                 root: {
-                    borderRadius: "50px",
+                    borderRadius: "var(--button-radius)",
                     textTransform: "none",
 
                 }
@@ -166,7 +166,7 @@ export const lightTheme = createTheme({
         MuiButton: {
             styleOverrides: {
                 root: {
-                    borderRadius: "50px",
+                    borderRadius: "var(--button-radius)",
                     textTransform: "none",
 
                 }

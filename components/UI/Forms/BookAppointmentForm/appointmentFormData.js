@@ -1,5 +1,20 @@
 export const appointmentFormData = [
     {
+        id: 'typeOfService',
+        label: 'Service',
+        type: 'select',
+        required: true,
+        multiple: false,
+        options: [
+            { value: 'Taxi', label: 'Taxi' },
+            { value: 'Hourly', label: 'Hourly' },
+            { value: 'Tour', label: 'Tour' },
+            { value: 'Group', label: 'Group' },
+        ],
+        validation: value => ['Taxi', 'Hourly', 'Tour', 'Group'].includes(value),
+        errorMessage: 'Please choose a service',
+    },
+    {
         id: 'pickup', label: 'Pick up address', type: 'text', required: true, validation: value => {
             if (typeof value === 'string') {
                 return value.trim().length > 3;

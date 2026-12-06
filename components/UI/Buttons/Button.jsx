@@ -1,49 +1,41 @@
 import React from "react";
-import Link from "next/link";
 import styled from "@emotion/styled";
-function Button({ onClick, children, align, color, variant }) {
-  const outlined = variant === "outlined" ?  {border: "2px solid var(--dark-primary)", backgroundColor: "transparent", color: "var(--dark-primary)"} : null;
-  const outlinedColor = variant === "outlined" ?  {color: "var(--dark-primary)"} : null;
-
-  console.log(outlined);
+function Button({ onClick, children, align, color, variant, className }) {
   return (
-    <Container onClick={onClick} align={align} color={color} style={outlined}>
-      <span style={outlinedColor}>{children}</span>
+    <Container onClick={onClick} align={align} color={color} variant={variant} className={className}>
+      <span>{children}</span>
     </Container>
   );
 }
 
 export default Button;
 const Container = styled.button`
-  transform: skew(-20deg);
-  margin-left: 10px;
-  margin-right: 10px;
   position: relative;
   z-index: 2;
   overflow: hidden;
   vertical-align: middle;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 60px;
   text-transform: uppercase;
   text-align: center;
   background-color: ${(props) =>
-    props.color === "dark" ? "var(--dark-primary)" : "var(--light-primary)"};
+    props.variant === "outlined" ? "transparent" : props.color === "dark" ? "var(--dark-primary)" : "var(--light-primary)"};
+  color: ${(props) =>
+    props.variant === "outlined" ? "var(--dark-primary)" : props.color === "dark" ? "var(--dark-on-primary)" : "var(--light-on-primary)"};
   font-size: 1rem;
   font-weight: 600;
   line-height: 1;
-  padding: 21px 31px;
-  border-radius: 0;
+  padding: 18px 24px;
+  border-radius: var(--button-radius);
   border: 2px solid var(--dark-primary);
-  transition: all ease 0.4s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   cursor: pointer;
   span {
     display: inline-block;
-    -webkit-transform: skew(20deg);
-    -ms-transform: skew(20deg);
-    transform: skew(20deg);
-    color: ${(props) =>
-      props.color === "dark"
-        ? "var(--dark-on-primary)"
-        : "var(--light-on-primary)"};
+    color: inherit;
   }
   &:hover {
     background-color: ${(props) =>
@@ -51,9 +43,6 @@ const Container = styled.button`
         ? "var(--dark-on-primary)"
         : "var(--light-on-surface)"};
 
-    transform: skew(-20deg);
-    margin-left: 10px;
-    margin-right: 10px;
     border: 2px solid var(--dark-on-primary);
 
     span {
@@ -62,5 +51,9 @@ const Container = styled.button`
           ? "var(--dark-primary)"
           : "var(--dark-on-surface)"};
     }
+  }
+  &:focus-visible {
+    outline: 3px solid var(--dark-primary);
+    outline-offset: 3px;
   }
 `;

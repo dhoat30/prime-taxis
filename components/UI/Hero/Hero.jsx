@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography";
 
 import Image from "next/image";
 import Link from "next/link";
-import Button from "@/components/UI/Buttons/Button";
+import WhatsAppLink from "@/components/UI/CTA/WhatsAppLink";
 
 export default function Hero({ data }) {
   return (
@@ -37,7 +37,7 @@ export default function Hero({ data }) {
               dangerouslySetInnerHTML={{ __html: data.title }}
             ></h1>
             <Typography
-              component="h2"
+              component="p"
               variant="h6"
               color=" var(--dark-on-surface)"
               className="hero-description"
@@ -45,25 +45,14 @@ export default function Hero({ data }) {
               {data.description}
             </Typography>
             <Box className="button-wrapper">
-            <Link href={'tel:0210 261 3991'}>
-                <Button
-                  className="button"
-                  variant="contained"
-                  size="large"
-                  color="dark"
-                >
-                CALL US
-                </Button>
-              </Link>
-              <Link href={data.ctaLink}>
-                <Button
-                  className="button"
-                  variant="outlined"
-                  size="large"
-                  color="dark"
-                >
-                  {data.ctaLabel}
-                </Button>
+              <div className="contact-actions">
+                <a className="hero-action" href="tel:+642102613991">
+                  Call us
+                </a>
+                <WhatsAppLink className="hero-action whatsapp-link--hero" />
+              </div>
+              <Link className="hero-action hero-action--outlined" href={data.ctaLink}>
+                {data.ctaLabel}
               </Link>
             </Box>
           </Box>
@@ -74,7 +63,9 @@ export default function Hero({ data }) {
 }
 const Section = styled(Box)`
   position: relative;
+  display: grid;
   .image-wrapper {
+    grid-area: 1 / 1;
     width: 100%;
     padding-bottom: 56%;
     position: relative;
@@ -104,11 +95,12 @@ const Section = styled(Box)`
     z-index: 10;
   }
   .content-container {
-    position: absolute;
+    grid-area: 1 / 1;
+    align-self: center;
+    position: relative;
     z-index: 20;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
+    box-sizing: border-box;
+    padding: 40px 0;
     width: 100%;
     .row {
       .content-wrapper {
@@ -173,10 +165,51 @@ const Section = styled(Box)`
           display: flex;
           flex-wrap: wrap; 
           margin-top: 16px;
-          gap: 16px; 
-          .button {
-            background: var(--dark-primary);
-            color: var(--dark-on-primary);
+          gap: 12px;
+          align-items: stretch;
+          .contact-actions {
+            display: flex;
+            gap: 12px;
+          }
+          .hero-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-sizing: border-box;
+            min-height: 60px;
+            padding: 16px 24px;
+            border: 2px solid white;
+            border-radius: var(--button-radius);
+            background: white;
+            color: var(--light-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.2;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: background-color 0.2s, border-color 0.2s;
+            @media (max-width: 600px) {
+              padding: 12px 16px;
+              font-size: 0.875rem;
+            }
+            &:hover {
+              background: var(--dark-primary);
+              border-color: var(--dark-primary);
+            }
+            &:focus-visible {
+              outline: 3px solid var(--dark-primary);
+              outline-offset: 3px;
+            }
+            &.hero-action--outlined {
+              background: transparent;
+              color: white;
+              &:hover {
+                background: white;
+                border-color: white;
+                color: var(--light-primary);
+              }
+            }
           }
         }
       }

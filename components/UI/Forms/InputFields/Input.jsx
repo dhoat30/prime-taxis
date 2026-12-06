@@ -52,6 +52,10 @@ export default function Input({
   lightTheme,
   ...props
 }) {
+  const inputId = React.useId();
+  const labelId = `${inputId}-label`;
+  const helperId = `${inputId}-helper`;
+
   if (type === "radio") {
     return (
       <FormControlStyled
@@ -95,31 +99,36 @@ export default function Input({
         sx={{ marginTop: "24px " }}
         color="secondary"
         fullWidth={true}
+        required={required}
       >
-        <InputLabel id="multiple-checkbox-label" sx={{ width: "100%" }}>
+        <InputLabel id={labelId} sx={{ width: "100%" }}>
           {label}
         </InputLabel>
         <Select
           sx={{ width: "100%" }}
-          labelId="multiple-checkbox-label"
-          id="multiple-checkbox"
+          labelId={labelId}
+          id={inputId}
+          aria-describedby={isInvalid ? helperId : undefined}
           multiple={multipleValue}
           value={value}
           onChange={onChange}
+          onBlur={onBlur}
           input={<OutlinedInput label={label} />}
           renderValue={
             multipleValue
               ? (selected) => selected.join(", ")
-              : (selected) => selected.toString()
+              : (selected) => options.find((option) => option.value === selected)?.label || selected.toString()
           }
           MenuProps={MenuProps}
         >
           {options.map((option, index) => (
             <MenuItem key={index} value={option.value}>
-              <Checkbox
-                checked={value.indexOf(option.value) > -1}
-                color={lightTheme ? "primary" : "secondary"}
-              />
+              {multipleValue && (
+                <Checkbox
+                  checked={value.indexOf(option.value) > -1}
+                  color={lightTheme ? "primary" : "secondary"}
+                />
+              )}
               <ListItemText
                 primary={option.label}
                 color={lightTheme ? "primary" : "secondary"}
@@ -127,6 +136,9 @@ export default function Input({
             </MenuItem>
           ))}
         </Select>
+        {isInvalid && (
+          <FormHelperText id={helperId}>{errorMessage}</FormHelperText>
+        )}
       </FormControlStyled>
     );
   } else if (type == "checkbox") {

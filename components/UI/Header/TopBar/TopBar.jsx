@@ -6,11 +6,13 @@ import Link from "next/link";
 import PhoneCircleIcon from "../../Icons/PhoneCircleIcon";
 import EmailCircleIcon from "../../Icons/EmailCircleIcon";
 import Divider from "@mui/material/Divider";
+import WhatsAppLink from "../../CTA/WhatsAppLink";
 export default function TopBar() {
   return (
     <Section>
       <Container className="wrapper" maxWidth="xl" component="div">
-        <Link className="link-wrapper" href="tel: 0210 261 3991">
+        <WhatsAppLink className="whatsapp-link--topbar" />
+        <Link className="link-wrapper" href="tel:+642102613991">
           <PhoneCircleIcon />
           <Typography
             variant="body1"
@@ -52,6 +54,7 @@ const Section = styled.section`
     padding-top: 8px;
     padding-bottom: 8px;
     display: flex;
+    align-items: center;
     gap: 24px;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -59,6 +62,19 @@ const Section = styled.section`
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+    .link-wrapper > svg,
+    .whatsapp-link--topbar > svg {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+    }
+    .whatsapp-link--topbar > svg {
+      box-sizing: border-box;
+      padding: 7px;
+      border-radius: 50%;
+      background: var(--dark-secondary);
+      color: var(--dark-on-secondary);
     }
   }
 `;

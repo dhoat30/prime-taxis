@@ -12,7 +12,7 @@ function AnchorOutlinedButtonDark({ href, children, align }) {
 export default AnchorOutlinedButtonDark;
 const LinkStyle = styled(Link)`
   border: 1px solid var(--light-outline, #7d7767);
-  border-radius: 100px;
+  border-radius: var(--button-radius);
   padding: 10px 24px;
   color: var(--light-primary, #725c00);
   margin: ${(props) => (props.align === "right" ? "0 0 0 auto" : "0")};

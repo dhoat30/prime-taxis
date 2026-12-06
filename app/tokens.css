@@ -1,4 +1,5 @@
 :root {
+  --button-radius: 6px;
   /* Color styles */
   --material-theme--white: rgba(255, 255, 255, 1);
   --material-theme--black: rgba(0, 0, 0, 1);

@@ -141,7 +141,7 @@ function DesktopNavbar() {
                 src="/logo.png"
                 width={48 * 1.2}
                 height={51 * 1.2}
-                alt="Webduel Logo"
+                alt="Prime Taxis Logo"
               />
             </Link>
             {/* menu */}

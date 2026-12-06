@@ -9,6 +9,7 @@ import { lightTheme } from '../utlis/themeSettings'
 
 import Header from '@/components/UI/Header/Header';
 import Footer from '@/components/UI/Footer/Footer';
+import MobileCallBar from '@/components/UI/CTA/MobileCallBar';
 
 import { GoogleTagManager } from '@next/third-parties/google'
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }) {
           <Header />
           {children}
           <Footer />
+          <MobileCallBar />
         </ThemeProvider>
 
       </body>

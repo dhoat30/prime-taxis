@@ -17,7 +17,7 @@ const LinkStyle = styled(Link)`
     #fef9ef
   );
 
-  border-radius: 100px;
+  border-radius: var(--button-radius);
   padding: 10px 24px;
   color: var(--light-primary, #725c00);
   &:hover {

@@ -17,10 +17,10 @@ const BookAppointmentForm = dynamic(() =>
 );
 export default function HomePage({ data, techLogos }) {
   const heroData = {
-    subtitle: "Taxi Driver for Hire",
-    title: "Explore Waiheke Island with <span>Prime Taxis</span>",
+    subtitle: "Prime Taxis",
+    title: "Waiheke Island Taxis – Fixed Fares from the Matiatia Ferry",
     description:
-      "Whether you're looking for a quick taxi ride or an extensive tour of Waiheke's renowned vineyards and scenic landscapes, we've got you covered. ",
+      "Book your Matiatia ferry pickup with Prime Taxis. Space for up to 10 passengers, fixed fares and card payments accepted.",
     desktopImage: {
       url: "/home/hero.jpg",
       alt: "Waiheke Island Image",

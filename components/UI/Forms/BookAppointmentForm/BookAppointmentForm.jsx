@@ -10,9 +10,10 @@ import { useRouter } from "next/navigation";
 import CustomDatePicker from "../InputFields/DatePicker";
 import LoadingBtn from "../../Buttons/LoadingBtn";
 import axios from "axios";
+import Link from "next/link";
 export default function BookAppointmentForm({ showTitle }) {
   const [formData, setFormData] = useState({
-    typeOfService: [],
+    typeOfService: "",
     formName: "Taxi Booking Form",
     showTitle,
   });
@@ -72,7 +73,7 @@ export default function BookAppointmentForm({ showTitle }) {
       headers: { "Content-Type": "application/json" },
       data: formData,
     };
-    const mailText = `Date & Time: ${startDate} \n First name: ${formData.firstName} \n Pick up address: ${formData.pickup} \n Drop off address: ${formData.dropoff} \n Email address: ${formData.email} \n Phone:${formData.phone} \n Number of passengers:${formData.numberOfPassengers} \n Message:${formData.message}`;
+    const mailText = `Service: ${formData.typeOfService} \n Date & Time: ${startDate} \n First name: ${formData.firstName} \n Pick up address: ${formData.pickup} \n Drop off address: ${formData.dropoff} \n Email address: ${formData.email} \n Phone:${formData.phone} \n Number of passengers:${formData.numberOfPassengers} \n Message:${formData.message}`;
 
     // mailgun config
     var configSendMail = {
@@ -197,6 +198,13 @@ export default function BookAppointmentForm({ showTitle }) {
             />
           </div>
           {formInputs}
+
+          <Typography variant="body2" component="p" sx={{ margin: "16px 0" }}>
+            We use your details to arrange your trip and respond to your request. Read our{" "}
+            <Link href="/privacy" style={{ color: "var(--light-primary)", textDecoration: "underline" }}>
+              privacy policy
+            </Link>.
+          </Typography>
 
           <LoadingBtn
             newSubmission={newSubmission}

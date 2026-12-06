@@ -13,6 +13,10 @@ export default function Copyright() {
           © {new Date().getFullYear()} Waiheke Prime Taxis. All rights reserved
         </Typography>
         <Divider orientation="vertical" flexItem className="divider" />
+        <Link href="/privacy" style={{ color: "var(--light-on-surface)", textDecoration: "underline" }}>
+          Privacy policy
+        </Link>
+        <Divider orientation="vertical" flexItem className="divider" />
         <Typography variant="body1" component="div" align="center">
           Built by{" "}
           <Link

@@ -8,7 +8,7 @@ function AnchorOutlinedButton({ href, children }) {
 export default AnchorOutlinedButton;
 const LinkStyle = styled(Link)`
   border: 1px solid var(--light-outline-variant, #cec6b4);
-  border-radius: 100px;
+  border-radius: var(--button-radius);
   padding: 10px 24px;
   color: var(--light-outline-variant, #cec6b4);
 
