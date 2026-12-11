@@ -104,7 +104,8 @@ p {
     box-shadow: 0 -2px 12px rgb(0 0 0 / 15%);
   }
 
-  .mobile-call-bar > a {
+  .mobile-call-bar > a,
+  .mobile-call-bar > .skip-trkcall > a {
     flex: 1;
     min-width: 0;
     min-height: 64px;
@@ -118,15 +119,16 @@ p {
     color: inherit;
   }
 
-  .mobile-call-bar > .whatsapp-link {
+  .mobile-call-bar > .skip-trkcall > .whatsapp-link {
     color: var(--dark-on-primary);
   }
 
-  .mobile-call-bar > .whatsapp-link:hover {
+  .mobile-call-bar > .skip-trkcall > .whatsapp-link:hover {
     color: var(--dark-primary);
   }
 
-  .mobile-call-bar > a:focus-visible {
+  .mobile-call-bar > a:focus-visible,
+  .mobile-call-bar > .skip-trkcall > a:focus-visible {
     outline: 3px solid var(--dark-primary);
     outline-offset: -5px;
   }
